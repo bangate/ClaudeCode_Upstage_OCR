@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash C:/2026_바이브코딩/claude_ocr_1day/scripts/hooks/update_prd.sh",
+            "timeout": 90,
+            "statusMessage": "PRD 문서 자동 업데이트 중..."
+          }
+        ]
+      }
+    ]
+  }
+}
