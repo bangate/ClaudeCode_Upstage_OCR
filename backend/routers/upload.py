@@ -3,6 +3,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
+from services.expense_store import add_expense
 from services.ocr_parser import parse_receipt
 
 router = APIRouter()
@@ -55,5 +56,8 @@ async def upload_receipt(file: UploadFile = File(...)):
         raise HTTPException(status_code=502, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"OCR 파싱 중 오류가 발생했습니다: {str(e)}")
+
+    # 5. expenses.json에 저장
+    add_expense(expense)
 
     return expense
